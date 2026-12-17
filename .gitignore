@@ -1,0 +1,12 @@
+*.exe
+*.dll
+*.pdb
+*.log
+*.res
+settings*.xml
+settings*.json
+hold-recovery.xml
+bin/
+obj/
+.vs/
+__pycache__/

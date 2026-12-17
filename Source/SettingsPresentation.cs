@@ -1,0 +1,34 @@
+namespace Apeiron.GlobalMute {
+    public sealed class OverlayRuleChoice {
+        public int Value { get; private set; }
+        private readonly string title;
+        private OverlayRuleChoice(int value, string title) { Value = value; this.title = title; }
+        public override string ToString() { return Ui.Text(title); }
+        public static OverlayRuleChoice[] NormalChoices() {
+            return new[] {
+                new OverlayRuleChoice((int)NormalRule.OnChange, "Briefly on any change"),
+                new OverlayRuleChoice((int)NormalRule.MutedOnly, "Briefly when muted"),
+                new OverlayRuleChoice((int)NormalRule.UnmutedOnly, "Briefly when unmuted"),
+                new OverlayRuleChoice((int)NormalRule.KeepMuted, "Keep visible while muted"),
+                new OverlayRuleChoice((int)NormalRule.Hidden, "Do not show")
+            };
+        }
+        public static OverlayRuleChoice[] HoldChoices() {
+            return new[] {
+                new OverlayRuleChoice((int)HoldRule.FollowNormal, "Same as normal mode"),
+                new OverlayRuleChoice((int)HoldRule.Always, "Throughout the hold"),
+                new OverlayRuleChoice((int)HoldRule.Hidden, "Do not show")
+            };
+        }
+    }
+
+    public static class InputStatusText {
+        public static string Blocking(InputRouter input) {
+            return Ui.Text(input.Paused ? "Key blocking paused" :
+                !input.KeyBlockingEnabled ? "Key blocking off" :
+                input.BlockToggleKey && input.BlockHoldKey ? "Both keys blocked" :
+                input.BlockToggleKey ? "Blocked: Toggle" : input.BlockHoldKey ? "Blocked: Hold" : "No active keys to block");
+        }
+    }
+}
+

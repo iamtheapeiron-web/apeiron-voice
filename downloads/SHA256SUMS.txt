@@ -1,0 +1,2 @@
+89dcc8664b7e7d95ec6e7505f3a8b4928f9d31f88537b008f5fd65d24f0eb8e3  APEIRON-Voice-v0.4.0-alpha.6-win-x64-EN.zip
+4809e38d4edd2f452e9f764c04421eb62d28ba11b09cdda9c1d58322671e58ee  APEIRON-Voice-v0.4.0-alpha.6-win-x64-RU.zip
