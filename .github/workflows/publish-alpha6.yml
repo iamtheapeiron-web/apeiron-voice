@@ -7,7 +7,7 @@ permissions:
   contents: write
 jobs:
   release:
-    if: github.repository == 'iamtheapeiron-web/apeiron-voice' && github.event.before == '637635ec14b44a83c54f35421210f9bb7d087829'
+    if: github.repository == 'iamtheapeiron-web/apeiron-voice' && github.event.before == '71aa8471dd56a36762176a751f0696c11a7b0007'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -17,7 +17,7 @@ jobs:
         run: |
           set -euo pipefail
           for name in APEIRON-Voice-v0.4.0-alpha.6-win-x64-{EN,RU}.zip SHA256SUMS.txt; do
-            gh api -H 'Accept: application/vnd.github.raw+json' "repos/iamtheapeiron-web/apeiron-voice/contents/downloads/$name?ref=637635ec14b44a83c54f35421210f9bb7d087829" > "$name"
+            gh api --jq '.content' "repos/iamtheapeiron-web/apeiron-voice/contents/downloads/$name?ref=637635ec14b44a83c54f35421210f9bb7d087829" | base64 --decode > "$name"
           done
           sha256sum -c SHA256SUMS.txt
           cat > notes.md <<'NOTES'
